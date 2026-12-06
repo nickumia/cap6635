@@ -1,4 +1,7 @@
 
+import random
+
+
 class Location:
     def __init__(self, x=0, y=0, z=0):
         self._x = x
@@ -36,3 +39,12 @@ def generateNumber(i):
     digits = len(num_str)
     zeros = max_length - digits
     return '0'*zeros + num_str
+
+
+def random_location(x_points, y_points):
+    gold_x = random.choice(x_points)
+    x_points.remove(gold_x)
+    gold_y = random.choice(y_points)
+    y_points.remove(gold_y)
+
+    return gold_x, gold_y

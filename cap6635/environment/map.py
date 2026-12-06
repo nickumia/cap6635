@@ -2,9 +2,12 @@
 import numpy as np
 import random
 
+from cap6635.utilities.location import random_location
+
 from cap6635.utilities.constants import (
     STATE_CLEAN, STATE_DIRTY, STATE_OBSTACLE,
-    TTT_NONE, TTT_X, TTT_O
+    TTT_NONE, TTT_X, TTT_O,
+    STATE_GOLD, STATE_PIT, STENCH, BREEZE, GLITTER
 )
 
 
@@ -121,3 +124,22 @@ class TicTacToe(Map2D):
                 print('{}|'.format(char), end=" ")
             print()
         print()
+
+
+class WumpusWorld(Map2D):
+
+    def __init__(self, m=6, n=6, randomize=True):
+        super(WumpusWorld, self).__init__(m, n)
+        x_points = list(range(1, m-1))
+        y_points = list(range(1, n-1))
+        if randomize:
+            gold_x, gold_y = random_location(x_points, y_points)
+            self._map[gold_x, gold_y] = [STATE_GOLD]
+            for i in range(2):
+                pit_x, pit_y = random_location(x_points, y_points)
+                self._map[pit_x, pit_y] = [STATE_PIT]
+
+    def quality_present(self, x, y, quality):
+        if quality in self._map[x, y]:
+            return True
+        return False
